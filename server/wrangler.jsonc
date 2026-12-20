@@ -1,0 +1,23 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "swiftstep-api",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-20",
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "MONGO_CONNECTION",
+        "class_name": "MongoConnection"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_classes": ["MongoConnection"]
+    }
+  ],
+  "observability": {
+    "enabled": true
+  }
+}
